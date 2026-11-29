@@ -21,13 +21,13 @@ export const weekColors: Record<number, string> = {
 };
 
 /** Weeks 8-10 have no code yet. */
-export const comingSoon: number[] = [10];
+export const comingSoon: number[] = [];
 
 /** Weeks already taught. Still readable, just dimmed and ticked. */
-export const done: number[] = [1, 2, 3, 4, 5, 6, 7, 8];
+export const done: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 /** The week the tabs open on. */
-export const currentWeek = 9;
+export const currentWeek = 10;
 
 export const snippets: Snippet[] = [
   // ---------- Week 1 ----------
@@ -1255,6 +1255,323 @@ int look_ahead() {
 //  Prints a number to the Serial Monitor, on its own line.
 void print(int number) {
   Serial.println(number);
+}
+
+
+// ---------- motor control ----------
+
+void motorsForward() {
+  digitalWrite(in1, HIGH);
+  digitalWrite(in2, LOW);
+  digitalWrite(in3, HIGH);
+  digitalWrite(in4, LOW);
+  analogWrite(ena, leftSpeed);
+  analogWrite(enb, rightSpeed);
+}
+
+void motorsBackward() {
+  digitalWrite(in1, LOW);
+  digitalWrite(in2, HIGH);
+  digitalWrite(in3, LOW);
+  digitalWrite(in4, HIGH);
+  analogWrite(ena, leftSpeed);
+  analogWrite(enb, rightSpeed);
+}
+
+void motorsSpinLeft() {
+  digitalWrite(in1, LOW);
+  digitalWrite(in2, HIGH);
+  digitalWrite(in3, HIGH);
+  digitalWrite(in4, LOW);
+  analogWrite(ena, leftSpeed);
+  analogWrite(enb, rightSpeed);
+}
+
+void motorsSpinRight() {
+  digitalWrite(in1, HIGH);
+  digitalWrite(in2, LOW);
+  digitalWrite(in3, LOW);
+  digitalWrite(in4, HIGH);
+  analogWrite(ena, leftSpeed);
+  analogWrite(enb, rightSpeed);
+}
+
+void stopCar() {
+  analogWrite(ena, 0);
+  analogWrite(enb, 0);
+  digitalWrite(in1, LOW);
+  digitalWrite(in2, LOW);
+  digitalWrite(in3, LOW);
+  digitalWrite(in4, LOW);
+}`,
+  },
+
+  // ---------- Week 10 ----------
+  //  Pasted verbatim from week10_site.ino. The comments and the
+  //  spacing are teaching material - do not reformat this.
+  {
+    id: "the-maze-w10",
+    title: "The Maze",
+    week: 10,
+    pins: `Trig ${U.trig} · Echo ${U.echo} · ENA ${M.ena} · IN1 ${M.in1} · IN2 ${M.in2} · IN3 ${M.in3} · IN4 ${M.in4} · ENB ${M.enb}`,
+    code: `/* ============================================================
+   THE ROBOT CAR  —  WEEK 10   (last one!)
+
+   YOUR COMMANDS:
+
+     go_forward(50);     drive forward about 50 cm
+     go_backward(20);    drive backward about 20 cm
+     turn_left(90);      turn left about 90 degrees
+     turn_right(90);     turn right about 90 degrees
+     stop_here();        stop and stay stopped
+
+     drive_to_wall();    drive forward until there is a wall
+                         in front of the car
+
+     look_ahead();       how far away is the nearest thing, in cm
+     test_sensor();      prints the distance over and over for
+                         20 seconds, so you can check your sensor
+
+   TODAY:
+
+     1. Wire your sensor and tape it to the front of the car.
+
+     2. Check it. Put test_sensor(); in runCourse, upload, open
+        the Serial Monitor, and wave your hand in front of the
+        car. The number should change.
+
+     3. Check your turns. Put turn_right(90); in runCourse and
+        run it on the floor. Is it really a quarter turn?
+
+     4. Write your course in runCourse.
+
+   HOW TO RUN IT:
+
+     1. Upload your code
+     2. You have 5 seconds to put the car on the start line
+     3. Watch it go
+     4. Press the RESET button on the Arduino to run it again
+
+   ============================================================ */
+
+// ============================================================
+//  1.  YOUR COURSE          <-- YOU TYPE HERE
+// ============================================================
+
+void runCourse() {
+
+  // your code goes here
+
+}
+
+// ============================================================
+//  END OF YOUR COURSE
+// ============================================================
+
+
+// ============================================================
+//  2.  A COMMAND WE WROTE FOR YOU
+//
+//  Read it out loud. You do not have to change it.
+// ============================================================
+
+//  Drives forward until there is a wall in front of it.
+//  It does not care how far away the wall is.
+//
+//  Car drives INTO the wall?  make the 20 BIGGER.
+//  Car stops way too early?   make the 20 SMALLER.
+void drive_to_wall() {
+
+  while (look_ahead() > 20) {
+    step_forward(5);
+  }
+
+}
+
+// ============================================================
+
+
+// ============================================================
+//  3.  YOUR CAR'S NUMBERS   <-- only when you calibrate
+// ============================================================
+
+//  Found in the ONE METER challenge.
+//  Car goes too far?   make this number SMALLER.
+//  Car stops short?    make this number BIGGER.
+int MS_PER_CM = 25;
+
+//  Found in the SQUARE challenge.
+//  Car turns too far?  make this number SMALLER.
+//  Not far enough?     make this number BIGGER.
+int MS_PER_DEGREE = 6;
+
+//  Only if your car will not drive straight.
+//  Pulling LEFT?   make leftSpeed bigger.
+//  Pulling RIGHT?  make rightSpeed bigger.
+//  Biggest number allowed is 255.
+int leftSpeed  = 180;
+int rightSpeed = 180;
+
+// ============================================================
+
+/* ============================================================
+
+   ,-----------------------------------------------------.
+   |                                                     |
+   |    DO NOT CHANGE ANYTHING BELOW THIS LINE           |
+   |                                                     |
+   |    This is the part that makes your commands work.  |
+   |                                                     |
+   \`-----------------------------------------------------'
+
+   ============================================================ */
+
+const int trigPin  = 3;
+const int echoPin  = 2;
+
+const int ena = 11;   // one side, speed
+const int in1 = 10;   // one side
+const int in2 = 9;    // one side
+const int in3 = 7;    // other side
+const int in4 = 6;    // other side
+const int enb = 5;    // other side, speed
+
+const int SETTLE_MS = 150;   // tiny pause between moves
+
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(ena, OUTPUT);
+  pinMode(in1, OUTPUT);
+  pinMode(in2, OUTPUT);
+  pinMode(in3, OUTPUT);
+  pinMode(in4, OUTPUT);
+  pinMode(enb, OUTPUT);
+
+  Serial.begin(9600);
+
+  stopCar();
+
+  Serial.println("Put the car on the start line!");
+  delay(5000);
+
+  Serial.println("Go.");
+  runCourse();
+
+  stopCar();
+  Serial.println("Done. Press RESET to run again.");
+}
+
+
+void loop() {
+  // nothing here - your course runs one time, in setup()
+}
+
+
+// ---------- the commands ----------
+
+void go_forward(int cm) {
+  stopCar();              // in case a loop left us gliding
+  Serial.print("forward ");
+  Serial.print(cm);
+  Serial.println(" cm");
+
+  motorsForward();
+  delay((unsigned long)cm * MS_PER_CM);
+  stopCar();
+  delay(SETTLE_MS);
+}
+
+//  A nudge, for use inside a loop.
+//  It does NOT stop the motors at the end - the next nudge
+//  just keeps them running, so the car glides instead of
+//  limping. Any other command stops them first.
+void step_forward(int cm) {
+  Serial.print("nudge ");
+  Serial.println(cm);
+
+  motorsForward();
+  delay((unsigned long)cm * MS_PER_CM);
+}
+
+void go_backward(int cm) {
+  stopCar();              // in case a loop left us gliding
+  Serial.print("backward ");
+  Serial.print(cm);
+  Serial.println(" cm");
+
+  motorsBackward();
+  delay((unsigned long)cm * MS_PER_CM);
+  stopCar();
+  delay(SETTLE_MS);
+}
+
+void turn_left(int degrees) {
+  stopCar();              // in case a loop left us gliding
+  Serial.print("left ");
+  Serial.print(degrees);
+  Serial.println(" degrees");
+
+  motorsSpinLeft();
+  delay((unsigned long)degrees * MS_PER_DEGREE);
+  stopCar();
+  delay(SETTLE_MS);
+}
+
+void turn_right(int degrees) {
+  stopCar();              // in case a loop left us gliding
+  Serial.print("right ");
+  Serial.print(degrees);
+  Serial.println(" degrees");
+
+  motorsSpinRight();
+  delay((unsigned long)degrees * MS_PER_DEGREE);
+  stopCar();
+  delay(SETTLE_MS);
+}
+
+//  Stops, and stays stopped for a moment.
+void stop_here() {
+  stopCar();
+  delay(SETTLE_MS);
+}
+
+
+// ---------- the sensor ----------
+
+//  Sends out a little chirp of sound, then times how long the
+//  echo takes to come back. Hands that back to you, in cm.
+int look_ahead() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  long duration = pulseIn(echoPin, HIGH, 30000);
+
+  int cm = 400;              // heard nothing - treat it as far away
+  if (duration > 0) {
+    cm = duration * 0.0343 / 2;
+  }
+
+  Serial.print("  I see ");
+  Serial.print(cm);
+  Serial.println(" cm");
+
+  return cm;
+}
+
+//  Prints the distance over and over for about 20 seconds,
+//  so you can check your sensor is wired up and working.
+void test_sensor() {
+  Serial.println("Wave your hand in front of the car.");
+  for (int i = 0; i < 100; i++) {
+    look_ahead();
+    delay(200);
+  }
+  Serial.println("Sensor test done.");
 }
 
 

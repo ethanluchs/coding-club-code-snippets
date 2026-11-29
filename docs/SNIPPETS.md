@@ -658,9 +658,30 @@ Decisions:
 
 ---
 
-## Week 10 — not yet written
+## Week 10 — The Maze
 
-Week 10 ("The maze" in the programming deck) has no snippet yet. They are listed in `comingSoon` in
+### 10.1 The Maze  (`the-maze-w10`)
+
+**Pasted verbatim from a supplied `week10_site.ino`. Do not reformat it** —
+the comments and the spacing are the teaching material. Verified byte for
+byte against the source after deploy (307 lines, 7907 chars).
+
+Differences from week 9, all in the supplied file:
+
+- **No servo.** No `Servo.h`, no `servoPin`, no `myServo`. The sensor is
+  taped to the front of the car, pointing forward.
+- **`drive_to_wall()` ships written**, not as a stub — week 9 was where they
+  wrote it. Its `20` and `5` are literals with comments explaining which way
+  to move the `20`, rather than the `distance_to_wall` / `STEP` constants.
+- **New `test_sensor()`**: prints `look_ahead()` 100 times at 200ms, about
+  20 seconds, so a kid can wave a hand and confirm the sensor is wired.
+- Keeps the week 9 diagnostics (`I see N cm`, `nudge N`).
+
+Compile-checked as shipped and with each of the three things the TODAY list
+asks a kid to put in `runCourse()`: `test_sensor();`, `turn_right(90);`, and
+a full `drive_to_wall()` / turn course.
+
+Week 9 is deliberately left in place and unmodified; kids may still need it. They are listed in `comingSoon` in
 `content/snippets.ts`, which makes the site render a "Coming soon" panel for
 those tabs. Remove a week from that array once its snippet exists.
 
