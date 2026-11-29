@@ -1382,9 +1382,14 @@ void runCourse() {
 //  Car stops way too early?   make the 20 SMALLER.
 void drive_to_wall() {
 
+  delay(1000);                 // pause so you can see it start
+
   while (look_ahead() > 20) {
     step_forward(5);
   }
+
+  stop_here();                 // stop at the wall
+  delay(1000);                 // pause so you can see it finish
 
 }
 

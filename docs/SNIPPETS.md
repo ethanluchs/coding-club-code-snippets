@@ -664,7 +664,7 @@ Decisions:
 
 **Pasted verbatim from a supplied `week10_site.ino`. Do not reformat it** —
 the comments and the spacing are the teaching material. Verified byte for
-byte against the source after deploy (307 lines, 7907 chars).
+byte against the source after deploy (312 lines, 8089 chars).
 
 Differences from week 9, all in the supplied file:
 
@@ -673,6 +673,9 @@ Differences from week 9, all in the supplied file:
 - **`drive_to_wall()` ships written**, not as a stub — week 9 was where they
   wrote it. Its `20` and `5` are literals with comments explaining which way
   to move the `20`, rather than the `distance_to_wall` / `STEP` constants.
+- It brackets the loop with a one-second pause either side and an explicit
+  `stop_here()` at the wall, so a watching kid can see where the command
+  starts and finishes rather than it blurring into the next move.
 - **New `test_sensor()`**: prints `look_ahead()` 100 times at 200ms, about
   20 seconds, so a kid can wave a hand and confirm the sensor is wired.
 - Keeps the week 9 diagnostics (`I see N cm`, `nudge N`).
