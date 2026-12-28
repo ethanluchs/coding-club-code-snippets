@@ -3,6 +3,7 @@ import { PINS } from "./pins";
 
 const U = PINS.sonar;
 const M = PINS.motors;
+const SC = PINS.servoCar.signal;
 
 /**
  * The car self-test. Not part of any week: it lives on the Wiring tab, and
@@ -18,12 +19,12 @@ const M = PINS.motors;
 export const selfTest: Omit<Snippet, "week"> = {
   id: "car-self-test",
   title: "Check the Car",
-  pins: `Trig ${U.trig} · Echo ${U.echo} · ENA ${M.ena} · IN1 ${M.in1} · IN2 ${M.in2} · IN3 ${M.in3} · IN4 ${M.in4} · ENB ${M.enb}`,
+  pins: `servo ${SC} · Trig ${U.trig} · Echo ${U.echo} · ENA ${M.ena} · IN1 ${M.in1} · IN2 ${M.in2} · IN3 ${M.in3} · IN4 ${M.in4} · ENB ${M.enb}`,
   code: `/* ============================================================
    THE ROBOT CAR  —  CHECK THE CAR
 
-   Checks the distance sensor and both motor sides, and tells
-   you in words what it found. Nothing to type in here.
+   Checks the servo, the distance sensor and both motor sides,
+   and tells you in words what it found. Nothing to type in here.
 
    BEFORE YOU UPLOAD:
 
@@ -39,6 +40,10 @@ export const selfTest: Omit<Snippet, "week"> = {
 
    ============================================================ */
 
+#include <Servo.h>
+Servo myServo;
+
+const int servoPin = ${SC};
 const int trigPin = ${U.trig};
 const int echoPin = ${U.echo};
 
@@ -94,6 +99,7 @@ void setup() {
   Serial.println(F("That usually means the batteries are low."));
   Serial.println();
 
+  checkServo();
   checkSensor();
   checkMotors();
   printResults();
@@ -102,6 +108,28 @@ void setup() {
 
 void loop() {
   // nothing here - the check runs one time, in setup()
+}
+
+
+// ---------- the servo ----------
+
+//  Turns the sensor to straight ahead, then lets the servo go
+//  quiet so it can't throw off the sensor check.
+void checkServo() {
+  Serial.println(F("SERVO"));
+  myServo.attach(servoPin);
+  myServo.write(90);
+  delay(800);
+  myServo.detach();
+  digitalWrite(servoPin, LOW);
+
+  Serial.println(F("  It just turned the sensor to straight ahead."));
+  Serial.println(F("  Is the sensor pointing straight forward now?"));
+  Serial.println(F("    Didn't move at all: check its 3 wires, signal to"));
+  Serial.println(F("    pin ${SC}, red to 5V, brown to GND."));
+  Serial.println(F("    Points a bit to one side: loosen the screw on the"));
+  Serial.println(F("    servo arm and straighten the sensor."));
+  Serial.println();
 }
 
 
@@ -357,6 +385,7 @@ void stopCar() {
 void printResults() {
   Serial.println(F("=================================="));
   Serial.println(F(" RESULTS"));
+  Serial.println(F("  Servo: is the sensor pointing straight forward?"));
   printSensorResult();
   Serial.println(F("  Motors: compare steps 1 to 6 with what the wheels did."));
   Serial.println(F("=================================="));

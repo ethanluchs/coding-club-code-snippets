@@ -713,6 +713,30 @@ simulator (simavr) with a modelled HC-SR04: with no wall, week 10 used to
 drive for the whole run and now stops after 40 looks; with a wall 150 cm
 ahead, it still stops at about 20 cm and turns.
 
+## Servo quiet while the sensor listens (weeks 7 to 9)
+
+Only for cars that keep the servo. Weeks 7, 8 and 9 attach the servo on
+pin 4 to hold the sensor straight. Now `look_ahead()` detaches it, sets
+pin 4 LOW, takes the reading with `pulseInLong()` and attaches it again.
+
+- Setting pin 4 LOW matters: the AVR Servo library only ends a pulse for an
+  attached servo, so a detach in the middle of a pulse would leave the pin
+  HIGH.
+- `attach()` keeps the last angle, so the servo goes back to 90.
+- `pulseInLong()` times with `micros()`, so interrupts shift it by a few
+  microseconds at most. On an Uno, detaching doesn't stop the Servo
+  library's Timer1 interrupt.
+- In the simulator, the Servo library's interrupts alone moved readings by
+  about 1 cm, before or after. If readings were badly off on a real car,
+  the more likely cause is the servo's motor on the shared 5V, or the
+  sensor moving in its mount. Going quiet while listening helps with the
+  first. Only a test on a car shows whether it's enough.
+- Week 10 has no servo and is unchanged. Week 6's sketch sweeps the servo
+  and reads the sensor in `loop()`, in kid-facing code, and is unchanged.
+
+The self-test also turns the servo to 90 first, then detaches it, and asks
+whether the sensor points straight forward.
+
 ## Car self-test (`car-self-test`)
 
 On the Wiring tab, under the diagrams. Not tied to a slide. Distance sensor

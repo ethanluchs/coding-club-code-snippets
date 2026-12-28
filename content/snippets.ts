@@ -676,13 +676,20 @@ int looksHearingNothing = 0;
 //  Sends out a little chirp of sound, then times how long the
 //  echo takes to come back. Hands that back to you, in cm.
 int look_ahead() {
+  //  The servo goes quiet while the sensor listens. Its pulses and
+  //  its motor can throw off the echo timing.
+  myServo.detach();
+  digitalWrite(servoPin, LOW);
+
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
 
-  long duration = pulseIn(echoPin, HIGH, 30000);
+  long duration = pulseInLong(echoPin, HIGH, 30000);
+
+  myServo.attach(servoPin);  // hold the sensor straight again
 
   if (duration == 0) {
     heard_nothing();
@@ -946,13 +953,20 @@ int looksHearingNothing = 0;
 //  Sends out a little chirp of sound, then times how long the
 //  echo takes to come back. Hands that back to you, in cm.
 int look_ahead() {
+  //  The servo goes quiet while the sensor listens. Its pulses and
+  //  its motor can throw off the echo timing.
+  myServo.detach();
+  digitalWrite(servoPin, LOW);
+
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
 
-  long duration = pulseIn(echoPin, HIGH, 30000);
+  long duration = pulseInLong(echoPin, HIGH, 30000);
+
+  myServo.attach(servoPin);  // hold the sensor straight again
 
   if (duration == 0) {
     heard_nothing();
@@ -1295,13 +1309,20 @@ int looksHearingNothing = 0;
 //  Sends out a little chirp of sound, then times how long the
 //  echo takes to come back. Hands that back to you, in cm.
 int look_ahead() {
+  //  The servo goes quiet while the sensor listens. Its pulses and
+  //  its motor can throw off the echo timing.
+  myServo.detach();
+  digitalWrite(servoPin, LOW);
+
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
 
-  long duration = pulseIn(echoPin, HIGH, 30000);
+  long duration = pulseInLong(echoPin, HIGH, 30000);
+
+  myServo.attach(servoPin);  // hold the sensor straight again
 
   int cm = 400;              // heard nothing - treat it as far away
   if (duration > 0) {
