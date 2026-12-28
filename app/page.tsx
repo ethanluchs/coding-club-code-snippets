@@ -5,6 +5,7 @@ import {
   done,
   currentWeek,
 } from "@/content/snippets";
+import { selfTest } from "@/content/self-test";
 import { diagrams, pulaskiDiagrams } from "@/content/wiring";
 import { highlightCpp } from "@/lib/highlight";
 import SnippetList from "@/components/SnippetList";
@@ -18,6 +19,12 @@ export default async function Home() {
       html: await highlightCpp(s.code),
     })),
   );
+
+  // The car self-test belongs to no week; it sits under the wiring diagrams.
+  const selfTestItem = {
+    ...selfTest,
+    html: await highlightCpp(selfTest.code),
+  };
 
   // Pulaski runs the week-7 course sketch only — no wheels test.
   const pulaskiItems = ["course-challenge"]
@@ -43,6 +50,7 @@ export default async function Home() {
         done={done}
         currentWeek={currentWeek}
         diagrams={diagrams}
+        selfTest={selfTestItem}
         pulaskiItems={pulaskiItems}
         pulaskiDiagrams={pulaskiDiagrams}
       />

@@ -5,12 +5,14 @@
  *  2. No two components may share a pin within one sketch.
  *  3. Snippet ids must be unique and weeks must be 1-10.
  *
+ * Scans the week snippets and the car self-test (content/self-test.ts).
+ *
  * Run: npm run check-pins  (also runs as part of npm run build)
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const SNIPPET_FILE = join(process.cwd(), "content", "snippets.ts");
+const CONTENT_DIR = join(process.cwd(), "content");
 const PINS_FILE = join(process.cwd(), "content", "pins.ts");
 
 const fail = [];
@@ -31,8 +33,8 @@ if (allowed.size === 0) {
 // --- scan the snippet file ---
 const seenIds = new Set();
 
-for (const file of ["snippets.ts"]) {
-  const src = readFileSync(SNIPPET_FILE, "utf8");
+for (const file of ["snippets.ts", "self-test.ts"]) {
+  const src = readFileSync(join(CONTENT_DIR, file), "utf8");
 
   // ids unique
   for (const m of src.matchAll(/^\s*id:\s*["'`]([^"'`]+)["'`]/gm)) {

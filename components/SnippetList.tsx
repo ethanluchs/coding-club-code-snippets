@@ -7,6 +7,7 @@ import CodeSurface from "./CodeSurface";
 import Wiring from "./Wiring";
 
 type Item = Snippet & { html: string };
+type SelfTestItem = Omit<Snippet, "week"> & { html: string };
 
 const ROW_ONE = [1, 2, 3, 4, 5, 6];
 const ROW_TWO = [7, 8, 9, 10];
@@ -40,6 +41,7 @@ export default function SnippetList({
   done,
   currentWeek,
   diagrams,
+  selfTest,
   pulaskiItems,
   pulaskiDiagrams,
 }: {
@@ -49,6 +51,7 @@ export default function SnippetList({
   done: number[];
   currentWeek: number;
   diagrams: WiringDiagram[];
+  selfTest: SelfTestItem;
   pulaskiItems: Item[];
   pulaskiDiagrams: WiringDiagram[];
 }) {
@@ -154,7 +157,10 @@ export default function SnippetList({
       </nav>
 
       {onWiring ? (
-        <Wiring diagrams={diagrams} color={WIRING_COLOR} />
+        <>
+          <Wiring diagrams={diagrams} color={WIRING_COLOR} />
+          <SelfTest item={selfTest} color={WIRING_COLOR} />
+        </>
       ) : onPulaski ? (
         <Pulaski
           items={pulaskiItems}
@@ -253,6 +259,39 @@ function Pulaski({
         ))}
       </div>
     </>
+  );
+}
+
+/**
+ * The car self-test, under the wiring diagrams: wire it up, then check it.
+ * Used after building or rebuilding a car.
+ */
+function SelfTest({ item, color }: { item: SelfTestItem; color: string }) {
+  return (
+    <section className="mt-10">
+      <div className="mb-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h2
+          className="text-2xl font-extrabold tracking-tight"
+          style={{ color }}
+        >
+          {item.title}
+        </h2>
+        {item.pins && (
+          <span
+            className="rounded-full px-2.5 py-1 font-mono text-xs font-bold"
+            style={{ background: `${color}22`, color }}
+          >
+            {item.pins}
+          </span>
+        )}
+      </div>
+      <p className="mb-3 text-[15px] text-muted">
+        Wired up? Put the car on blocks, upload this and open the Serial
+        Monitor. It checks the distance sensor and each motor side and says
+        what it found.
+      </p>
+      <CodeSurface code={item.code} html={item.html} accent={color} />
+    </section>
   );
 }
 

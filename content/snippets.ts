@@ -666,6 +666,13 @@ void turn_right(int degrees) {
 
 // ---------- the sensor ----------
 
+//  Safety stop. If the sensor hears nothing this many looks in a
+//  row, the car stops for good, so a loop like
+//  while (look_ahead() > 20)  can not drive forever when there is
+//  no wall ahead, or when the sensor is unplugged.
+const int MAX_LOOKS_HEARING_NOTHING = 40;
+int looksHearingNothing = 0;
+
 //  Sends out a little chirp of sound, then times how long the
 //  echo takes to come back. Hands that back to you, in cm.
 int look_ahead() {
@@ -678,10 +685,31 @@ int look_ahead() {
   long duration = pulseIn(echoPin, HIGH, 30000);
 
   if (duration == 0) {
+    heard_nothing();
     return 400;              // heard nothing - treat it as far away
   }
 
+  looksHearingNothing = 0;
   return duration * 0.0343 / 2;
+}
+
+//  Counts one more look that heard nothing. Too many in a row and
+//  the car stops, prints why, and waits for RESET.
+void heard_nothing() {
+  looksHearingNothing++;
+  if (looksHearingNothing < MAX_LOOKS_HEARING_NOTHING) {
+    return;
+  }
+
+  stopCar();
+  Serial.print(F("STOPPED: the sensor heard nothing "));
+  Serial.print(MAX_LOOKS_HEARING_NOTHING);
+  Serial.println(F(" looks in a row."));
+  Serial.println(F("Is there a wall in front of the car? Are the sensor"));
+  Serial.println(F("wires on pins ${U.trig} and ${U.echo} pushed in? Press RESET to run again."));
+  while (true) {
+    // stay stopped until RESET
+  }
 }
 
 //  Prints a number to the Serial Monitor, on its own line.
@@ -908,6 +936,13 @@ void turn_right(int degrees) {
 
 // ---------- the sensor ----------
 
+//  Safety stop. If the sensor hears nothing this many looks in a
+//  row, the car stops for good, so a loop like
+//  while (look_ahead() > 20)  can not drive forever when there is
+//  no wall ahead, or when the sensor is unplugged.
+const int MAX_LOOKS_HEARING_NOTHING = 40;
+int looksHearingNothing = 0;
+
 //  Sends out a little chirp of sound, then times how long the
 //  echo takes to come back. Hands that back to you, in cm.
 int look_ahead() {
@@ -920,10 +955,31 @@ int look_ahead() {
   long duration = pulseIn(echoPin, HIGH, 30000);
 
   if (duration == 0) {
+    heard_nothing();
     return 400;              // heard nothing - treat it as far away
   }
 
+  looksHearingNothing = 0;
   return duration * 0.0343 / 2;
+}
+
+//  Counts one more look that heard nothing. Too many in a row and
+//  the car stops, prints why, and waits for RESET.
+void heard_nothing() {
+  looksHearingNothing++;
+  if (looksHearingNothing < MAX_LOOKS_HEARING_NOTHING) {
+    return;
+  }
+
+  stopCar();
+  Serial.print(F("STOPPED: the sensor heard nothing "));
+  Serial.print(MAX_LOOKS_HEARING_NOTHING);
+  Serial.println(F(" looks in a row."));
+  Serial.println(F("Is there a wall in front of the car? Are the sensor"));
+  Serial.println(F("wires on pins ${U.trig} and ${U.echo} pushed in? Press RESET to run again."));
+  while (true) {
+    // stay stopped until RESET
+  }
 }
 
 //  Prints a number to the Serial Monitor, on its own line.
@@ -1229,6 +1285,13 @@ void stop_here() {
 
 // ---------- the sensor ----------
 
+//  Safety stop. If the sensor hears nothing this many looks in a
+//  row, the car stops for good, so a loop like
+//  while (look_ahead() > 20)  can not drive forever when there is
+//  no wall ahead, or when the sensor is unplugged.
+const int MAX_LOOKS_HEARING_NOTHING = 40;
+int looksHearingNothing = 0;
+
 //  Sends out a little chirp of sound, then times how long the
 //  echo takes to come back. Hands that back to you, in cm.
 int look_ahead() {
@@ -1243,6 +1306,9 @@ int look_ahead() {
   int cm = 400;              // heard nothing - treat it as far away
   if (duration > 0) {
     cm = duration * 0.0343 / 2;
+    looksHearingNothing = 0;
+  } else {
+    heard_nothing();
   }
 
   Serial.print("  I see ");
@@ -1250,6 +1316,25 @@ int look_ahead() {
   Serial.println(" cm");
 
   return cm;
+}
+
+//  Counts one more look that heard nothing. Too many in a row and
+//  the car stops, prints why, and waits for RESET.
+void heard_nothing() {
+  looksHearingNothing++;
+  if (looksHearingNothing < MAX_LOOKS_HEARING_NOTHING) {
+    return;
+  }
+
+  stopCar();
+  Serial.print(F("STOPPED: the sensor heard nothing "));
+  Serial.print(MAX_LOOKS_HEARING_NOTHING);
+  Serial.println(F(" looks in a row."));
+  Serial.println(F("Is there a wall in front of the car? Are the sensor"));
+  Serial.println(F("wires on pins ${U.trig} and ${U.echo} pushed in? Press RESET to run again."));
+  while (true) {
+    // stay stopped until RESET
+  }
 }
 
 //  Prints a number to the Serial Monitor, on its own line.
@@ -1545,6 +1630,13 @@ void stop_here() {
 
 // ---------- the sensor ----------
 
+//  Safety stop. If the sensor hears nothing this many looks in a
+//  row, the car stops for good, so a loop like
+//  while (look_ahead() > 20)  can not drive forever when there is
+//  no wall ahead, or when the sensor is unplugged.
+const int MAX_LOOKS_HEARING_NOTHING = 40;
+int looksHearingNothing = 0;
+
 //  Sends out a little chirp of sound, then times how long the
 //  echo takes to come back. Hands that back to you, in cm.
 int look_ahead() {
@@ -1559,6 +1651,9 @@ int look_ahead() {
   int cm = 400;              // heard nothing - treat it as far away
   if (duration > 0) {
     cm = duration * 0.0343 / 2;
+    looksHearingNothing = 0;
+  } else {
+    heard_nothing();
   }
 
   Serial.print("  I see ");
@@ -1568,12 +1663,32 @@ int look_ahead() {
   return cm;
 }
 
+//  Counts one more look that heard nothing. Too many in a row and
+//  the car stops, prints why, and waits for RESET.
+void heard_nothing() {
+  looksHearingNothing++;
+  if (looksHearingNothing < MAX_LOOKS_HEARING_NOTHING) {
+    return;
+  }
+
+  stopCar();
+  Serial.print(F("STOPPED: the sensor heard nothing "));
+  Serial.print(MAX_LOOKS_HEARING_NOTHING);
+  Serial.println(F(" looks in a row."));
+  Serial.println(F("Is there a wall in front of the car? Are the sensor"));
+  Serial.println(F("wires on pins ${U.trig} and ${U.echo} pushed in? Press RESET to run again."));
+  while (true) {
+    // stay stopped until RESET
+  }
+}
+
 //  Prints the distance over and over for about 20 seconds,
 //  so you can check your sensor is wired up and working.
 void test_sensor() {
   Serial.println("Wave your hand in front of the car.");
   for (int i = 0; i < 100; i++) {
     look_ahead();
+    looksHearingNothing = 0;   // the safety stop is for driving, not this test
     delay(200);
   }
   Serial.println("Sensor test done.");

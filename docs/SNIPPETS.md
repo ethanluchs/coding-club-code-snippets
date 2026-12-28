@@ -680,6 +680,10 @@ Differences from week 9, all in the supplied file:
   20 seconds, so a kid can wave a hand and confirm the sensor is wired.
 - Keeps the week 9 diagnostics (`I see N cm`, `nudge N`).
 
+**No longer verbatim below the DO NOT CHANGE line.** The `look_ahead()`
+safety stop (see below) was added to the helper code, and `test_sensor()`
+resets its counter. Everything above that line is still as supplied.
+
 Compile-checked as shipped and with each of the three things the TODAY list
 asks a kid to put in `runCourse()`: `test_sensor();`, `turn_right(90);`, and
 a full `drive_to_wall()` / turn course.
@@ -687,6 +691,36 @@ a full `drive_to_wall()` / turn course.
 Week 9 is deliberately left in place and unmodified; kids may still need it. They are listed in `comingSoon` in
 `content/snippets.ts`, which makes the site render a "Coming soon" panel for
 those tabs. Remove a week from that array once its snippet exists.
+
+---
+
+## The `look_ahead()` safety stop (weeks 7 to 10)
+
+`look_ahead()` returns 400 when it hears no echo, so
+`while (look_ahead() > 20)` never ends when there is no wall ahead or the
+sensor is unplugged: the car drives off until someone catches it.
+
+Every car sketch now counts looks in a row that heard nothing. At
+`MAX_LOOKS_HEARING_NOTHING` (40) the car stops, prints why (no wall ahead, or
+the wires on pins 3 and 2), and waits for RESET. Any real echo resets the
+count, so a car that sees a wall now and then never trips it. In a
+`drive_to_wall()` loop, 40 looks is about 2 metres of nudging.
+`test_sensor()` resets the count after every look, since it isn't driving.
+
+All of it is in the helper code below the DO NOT CHANGE line. No kid-facing
+text changed. Checked by compiling for the Uno and running each sketch in a
+simulator (simavr) with a modelled HC-SR04: with no wall, week 10 used to
+drive for the whole run and now stops after 40 looks; with a wall 150 cm
+ahead, it still stops at about 20 cm and turns.
+
+## Car self-test (`car-self-test`)
+
+On the Wiring tab, under the diagrams. Not tied to a slide. Distance sensor
+first (10 looks, no input needed), then the motors one side at a time:
+IN1/IN2 side forward and back, IN3/IN4 side forward and back, both slow,
+both fast. Sides are named by their driver pins, never left and right, for
+the same reason as the wiring tables. The long text uses `F()` so it lives
+in flash; it uses about 200 bytes of the Uno's 2 KB of RAM.
 
 ---
 

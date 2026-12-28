@@ -13,7 +13,9 @@ npm run dev
 
 ## Editing the code snippets
 
-All seventeen snippets live in [`content/snippets.ts`](content/snippets.ts).
+All seventeen week snippets live in [`content/snippets.ts`](content/snippets.ts).
+The car self-test, which belongs to no week, is in
+[`content/self-test.ts`](content/self-test.ts).
 Each one is a title, an optional pin list, and the code. Weeks 1-6 are the
 electronics course; weeks 7-10 are the programming course. Weeks listed in
 `comingSoon` render a "Coming soon" panel instead of code.
@@ -36,6 +38,17 @@ of its own in `public/pulaski/`.
 The pin map is identical to the regular car, so the week-7 code runs unchanged.
 The session deck tells kids to "copy the second block of code", so the tab
 labels its code blocks **Block 1** and **Block 2**.
+
+## Checking a car
+
+Under the wiring diagrams, the **Wiring** tab has **Check the Car**: a
+self-test sketch for every built or rebuilt car. Put the car on blocks, point
+the sensor at something about 30 cm away, upload, and read the Serial
+Monitor. It checks the distance sensor by itself (stuck, not answering,
+hearing nothing, wobbly or OK), then runs each motor side alone, then both
+slow and fast, and says what each step should look like and what to fix if
+it doesn't. The Uno can't feel a wheel turn, so the motor half needs a
+person watching.
 
 ## Wiring diagrams
 
